@@ -1,0 +1,13 @@
+{% extends "pages/base.html" %}
+{% block title %}Transaction search | The Online Bank{% endblock %}
+{% block content %}
+  <h1>Transaction search {% if fixed %}(fixed){% else %}(vulnerable){% endif %}</h1>
+  {% if fixed %}<p>Search is restricted to your own transactions and uses the Django ORM.</p>{% else %}<p class="warning">Before: search input is inserted directly into a SQL statement.</p>{% endif %}
+  <form method="get">
+    <label for="q">Memo contains</label>
+    <input id="q" name="q" value="{{ query }}" maxlength="200">
+    <button type="submit">Search</button>
+  </form>
+  <h2>Results</h2>
+  {% include "pages/transaction_table.html" with results=results %}
+{% endblock %}

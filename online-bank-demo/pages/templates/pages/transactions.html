@@ -1,0 +1,7 @@
+{% extends "pages/base.html" %}
+{% block title %}Transactions | The Online Bank{% endblock %}
+{% block content %}
+  <h1>Your transactions</h1>
+  <p><a href="{% url 'vulnerable_search' %}">Search (before)</a> · <a href="{% url 'fixed_search' %}">Search (after)</a></p>
+  {% include "pages/transaction_table.html" with results=transactions %}
+{% endblock %}

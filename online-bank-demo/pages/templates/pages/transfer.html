@@ -1,0 +1,15 @@
+{% extends "pages/base.html" %}
+{% block title %}Demo transfer | The Online Bank{% endblock %}
+{% block content %}
+  <h1>Demo transfer {% if fixed %}(fixed){% else %}(vulnerable){% endif %}</h1>
+  <p>Available demo balance: ${{ customer.balance }}</p>
+  {% if fixed %}<p>Rejected transfers are written to the audit log.</p>{% else %}<p class="warning">Before: rejected transfers are not recorded or monitored.</p>{% endif %}
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <label for="amount">Amount to transfer</label>
+    <input id="amount" name="amount" inputmode="decimal" required>
+    <button type="submit">Submit demo transfer</button>
+  </form>
+  <p><a href="{% url 'audit_log' %}">View your audit log</a></p>
+{% endblock %}
