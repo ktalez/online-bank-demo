@@ -1,0 +1,22 @@
+{% extends "pages/base.html" %}
+{% block title %}Log in | The Online Bank{% endblock %}
+{% block content %}
+  <h1>Login {% if fixed %}(fixed){% else %}(vulnerable){% endif %}</h1>
+  <p>(Example credentials: <code>alice / alice-demo-123</code> or <code>bob / bob-demo-456</code> ).</p>
+  {% if fixed %}
+    <p class="fixed">The fixed login has limited failed-login attempts (five per minute). It uses hashed passwords, so restart the application with <code>python manage.py seed_demo --fixed</code> first.</p>
+  {% else %}
+    <p class="warning">This route has no failed-login limit and compares plaintext passwords.</p>
+  {% endif %}
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  {% if not fixed and failed_attempts_vulnerable > 0 %}<p>Failed attempts this session: <strong>{{ failed_attempts_vulnerable }}</strong> </p>{% endif %}
+  {% if fixed and failed_attempts_fixed > 0 %}<p>Failed attempts this session: <strong>{{ failed_attempts_fixed }}</strong> </p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Log in</button>
+  </form>
+{% endblock %}
