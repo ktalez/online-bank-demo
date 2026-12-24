@@ -1,0 +1,14 @@
+{% extends "pages/base.html" %}
+{% block title %}Account | The Online Bank{% endblock %}
+{% block content %}
+  <h1>{{ account.full_name }}’s account</h1>
+  {% if fixed %}
+  <p class="fixed">The ownership of the account is checked from the session details.</p>
+  {% else %}
+  <p class="warning">The ownership of the account is not checked.</p>
+  {% endif %}
+  <p>Logged in as <strong>{{ customer.full_name }}</strong>.</p>
+  <p>Account ID: {{ account.id }}</p>
+  <p>Balance: ${{ account.balance }}</p>
+  <p><a href="/">Return home</a></p>
+{% endblock %}
