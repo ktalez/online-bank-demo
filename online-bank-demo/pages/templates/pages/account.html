@@ -1,9 +1,0 @@
-{% extends "pages/base.html" %}
-{% block title %}Account | The Online Bank{% endblock %}
-{% block content %}
-  <h1>{{ account.full_name }}’s account</h1>
-  {% if fixed %}<p>Fixed route: ownership was checked.</p>{% else %}<p class="warning">Before: this account was returned without checking its owner.</p>{% endif %}
-  <p>Account ID: {{ account.id }}</p>
-  <p>Balance: ${{ account.balance }}</p>
-  <p><a href="/">Return home</a></p>
-{% endblock %}
