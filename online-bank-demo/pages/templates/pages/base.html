@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}The Online Bank{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'pages/styles.css' %}">
+</head>
+<body>
+  <header>
+    <div><strong>The Online Bank</strong><br><small>An OWASP Top Ten (2021) demo application</small></div>
+    <nav>
+      <a href="/">Home</a>
+      {% if request.session.customer_id %}
+        <a href="{% url 'transactions' %}">Transactions</a>
+        <a href="{% url 'vulnerable_transfer' %}">Transfer</a>
+        <a href="{% url 'audit_log' %}">Audit log</a>
+        <a href="{% url 'logout' %}">Log out</a>
+      {% else %}
+        <a href="{% url 'vulnerable_login' %}">Log in</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
